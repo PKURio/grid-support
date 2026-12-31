@@ -158,7 +158,11 @@ function search(location, counts, rolls) {
   let size = total(location, counts);
   const results = rolls.map(roll => {
     if (!size) return { roll, item: null };
-    const z = roll <= 5 ? (roll - 1) * 6 + Math.random() * 6 : 30 + (roll - 7) + Math.random();
+    const y = Math.random();
+    let z;
+    if (roll === 1) z = 9 * y;
+    else if (roll <= 5) z = 9 + 6 * (roll - 2) + 6 * y;
+    else z = 33 + 0.5 * (roll - 7) + 0.5 * y;
     // Each copy occupies 36 / size units. Rounding at Z = 36 must stay in the last slot.
     let offset = Math.min(size - 1, Math.floor(z * size / 36));
     const item = bottomUp.find(({ row }) => {
